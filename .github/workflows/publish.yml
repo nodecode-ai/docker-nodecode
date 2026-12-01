@@ -54,5 +54,5 @@ jobs:
           username: foresightlabs
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           repository: foresightlabs/nodecode
-          short-description: Nodecode, the self-modifying Common Lisp coding agent. Official image.
+          short-description: Nodecode, the self-modifying Common Lisp coding agent. Official image. nodecode.ai
           readme-filepath: ./README.md
