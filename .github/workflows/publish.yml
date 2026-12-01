@@ -16,17 +16,18 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: v
-        run: echo "version=$(grep -oP 'ARG NODECODE_VERSION=\K\S+' Dockerfile)" >> "$GITHUB_OUTPUT"
-      - id: tags
         env:
           DOCKERHUB: ${{ secrets.DOCKERHUB_TOKEN }}
         run: |
+          VERSION=$(grep -oP 'ARG NODECODE_VERSION=\K\S+' Dockerfile)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if [ -n "$DOCKERHUB" ]; then echo "hub=true" >> "$GITHUB_OUTPUT"; else echo "hub=false" >> "$GITHUB_OUTPUT"; fi
           {
             echo "tags<<EOF"
-            echo "ghcr.io/nodecode-ai/nodecode:${{ steps.v.outputs.version }}"
+            echo "ghcr.io/nodecode-ai/nodecode:$VERSION"
             echo "ghcr.io/nodecode-ai/nodecode:latest"
             if [ -n "$DOCKERHUB" ]; then
-              echo "foresightlabs/nodecode:${{ steps.v.outputs.version }}"
+              echo "foresightlabs/nodecode:$VERSION"
               echo "foresightlabs/nodecode:latest"
             fi
             echo "EOF"
@@ -38,7 +39,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        if: ${{ secrets.DOCKERHUB_TOKEN != '' }}
+        if: steps.v.outputs.hub == 'true'
         with:
           username: foresightlabs
           password: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -46,9 +47,9 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ steps.tags.outputs.tags }}
+          tags: ${{ steps.v.outputs.tags }}
       - uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa # v5.0.0
-        if: ${{ secrets.DOCKERHUB_TOKEN != '' }}
+        if: steps.v.outputs.hub == 'true'
         with:
           username: foresightlabs
           password: ${{ secrets.DOCKERHUB_TOKEN }}
