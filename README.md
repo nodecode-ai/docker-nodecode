@@ -5,7 +5,7 @@
 ## Run it
 
 ```sh
-docker run -it --rm -v "$PWD":/work -v nodecode-home:/home/nodecode foresightlabs/nodecode
+docker run -it --rm -v "$PWD":/work -v nodecode-home:/home/nodecode ghcr.io/nodecode-ai/nodecode
 ```
 
 - Your project is mounted at `/work`.
@@ -15,17 +15,17 @@ docker run -it --rm -v "$PWD":/work -v nodecode-home:/home/nodecode foresightlab
 ## Sign in from a headless box
 
 ```sh
-docker run -it --rm -v nodecode-home:/home/nodecode foresightlabs/nodecode login
+docker run -it --rm -v nodecode-home:/home/nodecode ghcr.io/nodecode-ai/nodecode login
 ```
 
 It prints a link and a code. Open the link on any device and allow the machine.
 
 ## Notes
 
-- Tags: `0.1.19` and `latest`, x86_64 Linux.
+- Tags: `0.1.19` and `latest`, x86_64 Linux, amd64.
 - The container runs as uid 1000. If your user has another uid and cannot write `/work`, run with `--user "$(id -u):$(id -g)"` and a home volume of your own.
 - On Fedora or RHEL with SELinux, add `:z` to the project mount: `-v "$PWD":/work:z`.
-- `docker run --rm foresightlabs/nodecode --help` lists every command.
+- `docker run --rm ghcr.io/nodecode-ai/nodecode --help` lists every command.
 
 ## Links
 
