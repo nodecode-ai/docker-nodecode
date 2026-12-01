@@ -22,7 +22,7 @@ It prints a link and a code. Open the link on any device and allow the machine.
 
 ## Notes
 
-- Registries: `docker.io/foresightlabs/nodecode` (public) and `ghcr.io/nodecode-ai/nodecode` (same build).
+- Registries: `docker.io/foresightlabs/nodecode` (public, no login). The same build is also at `ghcr.io/nodecode-ai/nodecode`; that package is private for now, so run `docker login ghcr.io` first if you pull from there.
 - Tags: `0.1.19` and `latest`, x86_64 Linux, amd64.
 - The container runs as uid 1000. If your user has another uid and cannot write `/work`, run with `--user "$(id -u):$(id -g)"` and a home volume of your own.
 - On Fedora or RHEL with SELinux, add `:z` to the project mount: `-v "$PWD":/work:z`.
