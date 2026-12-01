@@ -23,7 +23,7 @@ It prints a link and a code. Open the link on any device and allow the machine.
 ## Notes
 
 - Registry: `docker.io/foresightlabs/nodecode`, public and no login needed. Published by CI from [nodecode-ai/docker-nodecode](https://github.com/nodecode-ai/docker-nodecode) on every version bump.
-- Tags: `0.1.19` and `latest`, x86_64 Linux, amd64.
+- Tags: `0.1.20` and `latest`, x86_64 Linux, amd64.
 - The container runs as uid 1000. If your user has another uid and cannot write `/work`, run with `--user "$(id -u):$(id -g)"` and a home volume of your own.
 - On Fedora or RHEL with SELinux, add `:z` to the project mount: `-v "$PWD":/work:z`.
 - `docker run --rm foresightlabs/nodecode --help` lists every command.
