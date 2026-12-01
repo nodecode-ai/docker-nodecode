@@ -22,7 +22,7 @@ It prints a link and a code. Open the link on any device and allow the machine.
 
 ## Notes
 
-- Tags: `0.1.17` and `latest`, x86_64 Linux.
+- Tags: `0.1.19` and `latest`, x86_64 Linux.
 - The container runs as uid 1000. If your user has another uid and cannot write `/work`, run with `--user "$(id -u):$(id -g)"` and a home volume of your own.
 - On Fedora or RHEL with SELinux, add `:z` to the project mount: `-v "$PWD":/work:z`.
 - `docker run --rm foresightlabs/nodecode --help` lists every command.

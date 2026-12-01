@@ -2,9 +2,9 @@
 # nodecode: a self-modifying Common Lisp coding agent - https://nodecode.ai
 FROM debian:bookworm-slim
 
-ARG NODECODE_VERSION=0.1.17
-ARG NODECODE_BUILD=121590a33
-ARG NODECODE_SHA256=154c17375291118cd207c1cc0cac430146e305320843fcb681edae78e1eb702c
+ARG NODECODE_VERSION=0.1.19
+ARG NODECODE_BUILD=c4e35b465
+ARG NODECODE_SHA256=ef9f4884071cf97c7100328ef2aa2ff1d8e33418f6f890105c9f3d53250103b0
 
 LABEL org.opencontainers.image.title="nodecode" \
       org.opencontainers.image.description="Nodecode: a self-modifying Common Lisp coding agent" \
