@@ -5,7 +5,7 @@
 ## Run it
 
 ```sh
-docker run -it --rm -v "$PWD":/work -v nodecode-home:/home/nodecode ghcr.io/nodecode-ai/nodecode
+docker run -it --rm -v "$PWD":/work -v nodecode-home:/home/nodecode foresightlabs/nodecode
 ```
 
 - Your project is mounted at `/work`.
@@ -15,23 +15,24 @@ docker run -it --rm -v "$PWD":/work -v nodecode-home:/home/nodecode ghcr.io/node
 ## Sign in from a headless box
 
 ```sh
-docker run -it --rm -v nodecode-home:/home/nodecode ghcr.io/nodecode-ai/nodecode login
+docker run -it --rm -v nodecode-home:/home/nodecode foresightlabs/nodecode login
 ```
 
 It prints a link and a code. Open the link on any device and allow the machine.
 
 ## Notes
 
+- Registries: `docker.io/foresightlabs/nodecode` (public) and `ghcr.io/nodecode-ai/nodecode` (same build).
 - Tags: `0.1.19` and `latest`, x86_64 Linux, amd64.
 - The container runs as uid 1000. If your user has another uid and cannot write `/work`, run with `--user "$(id -u):$(id -g)"` and a home volume of your own.
 - On Fedora or RHEL with SELinux, add `:z` to the project mount: `-v "$PWD":/work:z`.
-- `docker run --rm ghcr.io/nodecode-ai/nodecode --help` lists every command.
+- `docker run --rm foresightlabs/nodecode --help` lists every command.
 
 ## Links
 
 - Website: [nodecode.ai](https://nodecode.ai)
 - Docs: [nodecode.ai/docs](https://nodecode.ai/docs)
 - Source: [github.com/nodecode-ai/nodecode](https://github.com/nodecode-ai/nodecode)
-- This image: [github.com/nodecode-ai/docker-nodecode](https://github.com/nodecode-ai/docker-nodecode)
+- This image: [hub.docker.com/r/foresightlabs/nodecode](https://hub.docker.com/r/foresightlabs/nodecode) and [github.com/nodecode-ai/docker-nodecode](https://github.com/nodecode-ai/docker-nodecode)
 
 MIT licensed. Made by [Foresight Labs](https://foresight-labs.eu).
